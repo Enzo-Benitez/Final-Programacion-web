@@ -1,0 +1,352 @@
+
+body {
+  
+  background-color: #fff;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', 'Lucida Sans', sans-serif;
+}
+
+
+header.encabezado {
+  background-color: rgb(73, 115, 255);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  flex-wrap: wrap;
+  height: auto;
+}
+
+.logo img {
+  width: 60px;
+  height: 60px;
+}
+
+.titulo-sitio {
+  font-size: 28px;
+  font-weight: bold;
+  color: #fff;
+  margin: 0;
+  flex: 1;
+  text-align: center;
+}
+
+.titulo-sitio a {
+  text-decoration: none;
+  color: inherit;
+}
+
+
+.acciones-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.menu-secundario select {
+  appearance: none;
+  font-size: 16px;
+  border-radius: 20px;
+  border: none;
+  padding: 5px 10px;
+  background-color: rgb(73, 115, 255);
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.menu-secundario select:hover {
+  background-color: rgb(60, 100, 230);
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.menu-secundario select option {
+  background-color: #fff;
+  color: #333;
+}
+#dash {
+  font-size: 16px;
+  font-weight: bold;
+  color: #fff;
+  text-decoration: none;
+}
+
+#dash:hover {
+  background-color: rgb(60, 100, 230);
+  padding: 5px 10px;
+  border-radius: 20px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+.ayuda a {
+  font-size: 16px;
+  font-weight: bold;
+  color: #fff;
+  text-decoration: none;
+}
+
+.ayuda a:hover {
+  background-color: rgb(60, 100, 230);
+  padding: 5px 10px;
+  border-radius: 20px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+
+.categorias {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  padding: 25px;
+  flex-wrap: wrap;
+  background-image: url("Copilot_20250916_210639.png");
+}
+
+
+.catalogo-productos {
+  padding: 70px 20px;
+  background-image: url("Copilot_20250916_210639.png");
+}
+
+.grid-productos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  justify-items: center;
+}
+
+.tarjeta {
+  max-width: 250px;
+  width: 100%;
+  overflow: hidden;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  background-color: #fff;
+  padding: 20px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+  text-align: center;
+}
+
+.tarjeta:hover {
+  transform: translateY(-5px);
+}
+
+.productos {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.tarjeta:hover .productos {
+  transform: scale(1.05);
+}
+
+.nombre {
+  margin-top: 15px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #444;
+}
+
+.precio {
+  margin-top: 8px;
+  font-size: 15px;
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+/* ===== Sección Cómo comprar ===== */
+#comocomprar img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 0;
+  margin-top: 0;
+}
+
+.infocompra {
+  margin-top: 0;
+}
+
+.infocompra img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ===== Footer ===== */
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: #333;
+  color: #f0f0f0;
+  text-align: center;
+  padding: 15px 0;
+  font-size: 14px;
+  
+}
+
+/* ===== Botón WhatsApp ===== */
+.icono-whatsapp {
+  background-color: #fff;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease;
+  z-index: 1000;
+  cursor: pointer;
+}
+
+.icono-whatsapp:hover {
+  transform: scale(1.1);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .grid-productos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  header.encabezado {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 10px;
+  }
+
+  .acciones-header {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .grid-productos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .grid-productos {
+    grid-template-columns: 1fr;
+  }
+
+  .tarjeta {
+    max-width: 100%;
+  }
+}
+/* ===== Botón Mi cuenta ===== */
+.cuenta button {
+  font-size: 16px;
+  font-weight: bold;
+  background-color: #ffffff00;
+  color: rgb(255, 255, 255);
+  border: none;
+  border-radius: 20px;
+  padding: 6px 15px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.cuenta button:hover {
+  background-color: rgb(60, 100, 230);
+  padding: 5px 10px;
+  border-radius: 20px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+/* ===== Modales flotantes ===== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-contenido {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+  position: relative;
+  text-align: center;
+}
+
+.modal-contenido h2 {
+  margin-bottom: 20px;
+  color: rgb(73, 115, 255);
+}
+
+.modal-contenido input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.modal-contenido button {
+  width: 100%;
+  padding: 10px;
+  background-color: rgb(73, 115, 255);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.modal-contenido button:hover {
+  background-color: rgb(60, 100, 230);
+}
+
+.cerrar {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #999;
+}
+
+.alternar {
+  margin-top: 15px;
+  color: rgb(73, 115, 255);
+  cursor: pointer;
+  text-decoration: underline;
+}
+.carrito {
+  display: inline-block; /* se controla con JS */
+  margin-left: 15px;
+}
+
+.carrito img {
+  width: 40px;
+  height: auto;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.carrito img:hover {
+  transform: scale(1.1);
+}

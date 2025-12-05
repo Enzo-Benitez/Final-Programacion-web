@@ -1,0 +1,263 @@
+/* ===== Reset básico ===== */
+body {
+    background-image: url("Copilot_20250916_210639.png");
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', 'Lucida Sans', sans-serif;
+  }
+  header.encabezado {
+    background-color: rgb(73, 115, 255);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    flex-wrap: wrap;
+    height: auto;
+  }
+  
+  .logo img {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .titulo-sitio {
+    font-size: 28px;
+    font-weight: bold;
+    color: #fff;
+    margin: 0;
+    flex: 1;
+    text-align: center;
+  }
+  
+  .titulo-sitio a {
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  /* ===== Menú y ayuda ===== */
+  .acciones-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  
+  
+  .menu-secundario select {
+    appearance: none;
+    font-size: 16px;
+    border-radius: 20px;
+    border: none;
+    padding: 5px 10px;
+    background-color: rgb(73, 115, 255);
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  .menu-secundario select:hover {
+    background-color: rgb(60, 100, 230);
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  }
+  
+  .menu-secundario select option {
+    background-color: #fff;
+    color: #333;
+  }
+  
+  .ayuda a {
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    text-decoration: none;
+  }
+  
+  .ayuda a:hover {
+    background-color: rgb(60, 100, 230);
+    padding: 5px 10px;
+    border-radius: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  }
+  
+  /* ===== Categorías ===== */
+  .categorias {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    padding: 25px;
+    flex-wrap: wrap;
+    background-image: url("Copilot_20250916_210639.png");
+  }
+  
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    padding-bottom: 80px;
+  }
+  
+  /* Mensaje de estado */
+  #mensaje {
+    margin: 20px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-align: center;
+  }
+  
+  /* Secciones */
+  main section {
+    margin: 20px auto;
+    max-width: 1000px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  
+  /* Títulos */
+  main h2 {
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+    color: #1e2a38;
+  }
+  
+  /* Formularios */
+  form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  
+  form input,
+  form select,
+  form button {
+    padding: 10px;
+    font-size: 1rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    flex: 1 1 220px;
+  }
+  
+  form button {
+    background-color: #1e2a38;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  
+  form button:hover {
+    background-color: #2c3e50;
+  }
+  
+  /* Buscador */
+  #buscador {
+    width: 100%;
+    max-width: 400px;
+    margin: 10px auto 20px;
+    display: block;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+  }
+  
+  /* Tabla de productos */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+  
+  table th,
+  table td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+    vertical-align: middle;
+  }
+  
+  table th {
+    background-color: #f0f0f0;
+    font-weight: 600;
+  }
+  
+  table img {
+    width: 60px;
+    height: auto;
+    border-radius: 4px;
+  }
+  
+  /* Acciones */
+  table button {
+    padding: 6px 10px;
+    margin-right: 5px;
+    border: none;
+    border-radius: 4px;
+    background-color: #3498db;
+    color: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+  }
+  
+  table button:hover {
+    background-color: #2980b9;
+  }
+  
+  /* Paginación */
+  #paginacion {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+  
+  #paginacion button {
+    padding: 8px 16px;
+    background-color: #1e2a38;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  #paginacion button:disabled {
+    background-color: #aaa;
+    cursor: not-allowed;
+  }
+  
+  #pagina-actual {
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 8px;
+  }
+  
+  /* Footer */
+  footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background-color: #1e2a38;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+  
+  
+ 
+  #btnCuenta{
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    text-decoration: none;
+  }
+  
+  #btnCuenta:hover{
+    background-color: rgb(60, 100, 230);
+    padding: 5px 10px;
+    border-radius: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  }
+  

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carrito de Compras</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+    background-image: url("Copilot_20250916_210639.png");
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', 'Lucida Sans', sans-serif;
+  }
+    table {
+      background-color: #f4f4f4;
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background-color: #f4f4f4;
+    }
+    .acciones button {
+      margin: 0 5px;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+    #alerta {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #4CAF50;
+      color: white;
+      padding: 15px;
+      border-radius: 5px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="encabezado">
+    <div class="logo">
+      <a href="index.html">
+        <img id="icono" src="LogoRevent.png" alt="Logo Revent Mayorista">
+      </a>
+    </div>
+    <h1 class="titulo-sitio">
+      <a href="index.html">Revent Mayorista</a>
+    </h1>
+    <div class="acciones-header">
+      <div class="cuenta">
+        <button id="btnCuenta">Mi cuenta</button>
+      </div>
+      <div class="admin" id="adminLink" style="display:none;">
+        <a id="link-dashboard" href="dashboard.html">Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Tu carrito</h2>
+      <table id="tablaCarrito">
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Precio</th>
+            <th>Total</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p id="mensajeCarrito">Tu carrito está vacío</p>
+      <h3 id="totalCarrito"></h3>
+      <button id="btnPedido">Realizar pedido</button>
+    </section>
+  </main>
+
+  <div id="alerta">Pedido realizado con éxito, muy pronto Revent se comunicará contigo vía Whatsapp ✅</div>
+
+  <footer>
+    <small>© 2025 Benítez Enzo. Todos los derechos reservados.</small>
+  </footer>
+
+  <!-- Librería para PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script>
+   
+    document.addEventListener("DOMContentLoaded", () => {
+      const role = localStorage.getItem("role");
+      const token = localStorage.getItem("token");
+
+      if (role === "admin") {
+        document.getElementById("adminLink").style.display = "block";
+      }
+
+      document.getElementById("btnCuenta").addEventListener("click", () => {
+        if (!token) {
+          document.getElementById("modalLogin").style.display = "flex";
+        } else {
+          window.location.href = "micuenta.html";
+        }
+      });
+    });
+
+    // Carrito 
+    const tablaBody = document.querySelector("#tablaCarrito tbody");
+    const mensaje = document.getElementById("mensajeCarrito");
+    const totalCarrito = document.getElementById("totalCarrito");
+    const alerta = document.getElementById("alerta");
+
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+    function renderCarrito() {
+      tablaBody.innerHTML = "";
+      if (carrito.length === 0) {
+        mensaje.style.display = "block";
+        document.getElementById("tablaCarrito").style.display = "none";
+        totalCarrito.textContent = "";
+        return;
+      }
+      mensaje.style.display = "none";
+      document.getElementById("tablaCarrito").style.display = "table";
+
+      let total = 0;
+      carrito.forEach((item, index) => {
+        const fila = document.createElement("tr");
+        fila.innerHTML = `
+          <td>${item.nombre}</td>
+          <td>${item.cantidad}</td>
+          <td>$${item.precio}</td>
+          <td>$${item.precio * item.cantidad}</td>
+          <td class="acciones">
+            <button onclick="aumentarCantidad(${index})">+</button>
+            <button onclick="disminuirCantidad(${index})">-</button>
+            <button onclick="eliminarProducto(${index})">Eliminar</button>
+          </td>
+        `;
+        tablaBody.appendChild(fila);
+        total += item.precio * item.cantidad;
+      });
+
+      totalCarrito.textContent = "Total a pagar: $" + total;
+    }
+
+    function aumentarCantidad(index) {
+      carrito[index].cantidad++;
+      guardarCarrito();
+    }
+
+    function disminuirCantidad(index) {
+      if (carrito[index].cantidad > 1) {
+        carrito[index].cantidad--;
+      } else {
+        carrito.splice(index, 1);
+      }
+      guardarCarrito();
+    }
+
+    function eliminarProducto(index) {
+      carrito.splice(index, 1);
+      guardarCarrito();
+    }
+
+    function guardarCarrito() {
+      localStorage.setItem("carrito", JSON.stringify(carrito));
+      renderCarrito();
+    }
+
+    
+    document.getElementById("btnPedido").addEventListener("click", () => {
+      if (carrito.length === 0) {
+        alert("Tu carrito está vacío");
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+
+      doc.text("Pedido - Revent Mayorista", 10, 10);
+      let y = 20;
+      let total = 0;
+
+      carrito.forEach(item => {
+        doc.text(`${item.nombre} - Cantidad: ${item.cantidad} - Precio: $${item.precio} - Total: $${item.precio * item.cantidad}`, 10, y);
+        y += 10;
+        total += item.precio * item.cantidad;
+      });
+
+      doc.text("Total a pagar: $" + total, 10, y + 10);
+
+      
+      const nombre = localStorage.getItem("nombreCompleto") || "Cliente";
+      const email = localStorage.getItem("email") || "No disponible";
+      doc.text("Cliente: " + nombre, 10, y + 20);
+      doc.text("Email: " + email, 10, y + 30);
+
+      doc.save("pedido.pdf");
+
+      alerta.style.display = "block";
+      setTimeout(() => alerta.style.display = "none", 5000);
+
+      
+    });
+
+    renderCarrito();
+    
+document.getElementById("btnPedido").addEventListener("click", async () => {
+  if (carrito.length === 0) {
+    alert("Tu carrito está vacío");
+    return;
+  }
+
+  try {
+    const token = localStorage.getItem("token");
+    if (!token) {
+      alert("Debes iniciar sesión para realizar un pedido");
+      return;
+    }
+
+    const res = await fetch("http://localhost:4000/api/auth/pedido", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + token
+      },
+      body: JSON.stringify({ carrito })
+    });
+
+    const resultado = await res.json();
+    if (res.ok) {
+      // Mostrar alerta flotante
+      alerta.style.display = "block";
+      setTimeout(() => alerta.style.display = "none", 5000);
+
+      // Descargar PDF también en frontend (opcional, ya lo envía backend por mail)
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      doc.text("Pedido - Revent Mayorista", 10, 10);
+      let y = 20;
+      let total = 0;
+      carrito.forEach(item => {
+        doc.text(`${item.nombre} - Cantidad: ${item.cantidad} - Precio: $${item.precio} - Total: $${item.precio * item.cantidad}`, 10, y);
+        y += 10;
+        total += item.precio * item.cantidad;
+      });
+      doc.text("Total a pagar: $" + total, 10, y + 10);
+      const nombre = localStorage.getItem("nombreCompleto") || "Cliente";
+      const email = localStorage.getItem("email") || "No disponible";
+      doc.text("Cliente: " + nombre, 10, y + 20);
+      doc.text("Email: " + email, 10, y + 30);
+      doc.save("pedido.pdf");
+
+    } else {
+      alert(resultado.error || "Error al realizar pedido");
+    }
+  } catch (err) {
+    alert("Error de conexión con el servidor");
+  }
+});
+
+  </script>
+</body>
+</html>

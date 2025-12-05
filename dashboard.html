@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel de Usuario</title>
+  <link rel="stylesheet" href="styles.css">
+  
+</head>
+<body>
+  <style> 
+  body {
+    background-image: url("Copilot_20250916_210639.png");
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', 'Lucida Sans', sans-serif;
+  }
+    #mensaje {
+      margin: 20px;
+      font-weight: bold;
+      font-size: 1.1rem;
+      text-align: center;
+    }
+    
+    
+    main section {
+      margin: 20px auto;
+      max-width: 1000px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    
+    main h2 {
+      margin-bottom: 10px;
+      font-size: 1.5rem;
+      color: #1e2a38;
+    }
+    
+    
+    form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    
+    form input,
+    form select,
+    form button {
+      padding: 10px;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      flex: 1 1 220px;
+    }
+    
+    form button {
+      background-color: #1e2a38;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    
+    form button:hover {
+      background-color: #2c3e50;
+    }
+    
+    
+    #buscador {
+      width: 100%;
+      max-width: 400px;
+      margin: 10px auto 20px;
+      display: block;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    
+    table th,
+    table td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+      vertical-align: middle;
+    }
+    
+    table th {
+      background-color: #f0f0f0;
+      font-weight: 600;
+    }
+    
+    table img {
+      width: 60px;
+      height: auto;
+      border-radius: 4px;
+    }
+    
+    
+    table button {
+      padding: 6px 10px;
+      margin-right: 5px;
+      border: none;
+      border-radius: 4px;
+      background-color: #3498db;
+      color: white;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.3s;
+    }
+    
+    table button:hover {
+      background-color: #2980b9;
+    }
+    
+    
+    #paginacion {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+    
+    #paginacion button {
+      padding: 8px 16px;
+      background-color: #1e2a38;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    
+    #paginacion button:disabled {
+      background-color: #aaa;
+      cursor: not-allowed;
+    }
+    
+    #pagina-actual {
+      font-weight: bold;
+      font-size: 1.1rem;
+      padding: 8px;
+    }</style>
+  <header class="encabezado">
+    <div class="logo">
+      <a href="index.html">
+        <img id="icono" src="LogoRevent.png" alt="Logo Revent Mayorista">
+      </a>
+    </div>
+  
+    <h1 class="titulo-sitio">
+      <a href="index.html">Revent Mayorista</a>
+    </h1>
+    <div class="acciones-header">
+     
+      <div class="cuenta">
+        <button id="btnCuenta">Mi cuenta</button>
+      </div>
+      <nav class="menu-secundario">
+        <select id="productos" onchange="location.href=this.value">
+          <option disabled selected>Productos</option>
+          <option value="Bazar.html">Bazar</option>
+          <option value="Electronica.html">Electrónica</option>
+          <option value="Blanqueria.html">Blanquería</option>
+        </select>
+      </nav>
+  </header>
+  
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const role = localStorage.getItem("role");
+    const token = localStorage.getItem("token");
+  
+    document.getElementById("btnCuenta").addEventListener("click", () => {
+  if (!token) {
+    
+    document.getElementById("modalLogin").style.display = "flex";
+  } else {
+    
+    window.location.href = "micuenta.html";
+  }
+});
+
+  
+    
+  });
+  </script>
+  
+
+  <main>
+    <div id="mensaje"></div>
+
+    <!-- Contenido para todos los usuarios -->
+    <section id="contenido-usuario">
+      <h2 class="titulos">Bienvenido al panel de administradores</h2>
+      <p>Aquí podrás ver tus datos y acceder a productos.</p>
+    </section>
+
+    <!-- Contenido exclusivo para admin -->
+    <section id="contenido-admin" style="display:none;">
+      <h2 class="titulosh2">Panel de Administración</h2>
+      <p>Solo los administradores pueden crear, modificar y eliminar productos.</p>
+      <h2 class="titulosh2">Crear un producto</h2>
+
+      <!-- Formulario para crear producto -->
+      <form id="form-crear-producto" enctype="multipart/form-data">
+        <input type="text" name="nombre" placeholder="Nombre del producto" required>
+        <input type="number" name="precio" placeholder="Precio" required>
+        <input type="file" name="foto" accept="image/*" required>
+        <select name="categoria" required>
+          <option value="" disabled selected>Seleccionar categoría</option>
+          <option value="bazar">Bazar</option>
+          <option value="electronica">Electrónica</option>
+          <option value="blanqueria">Blanquería</option>
+        </select>
+        <button type="submit">Crear producto</button>
+      </form>
+      <h2 class="titulosh2">Actualizar un producto</h2>
+
+      <!-- Formulario para actualizar producto -->
+      <form id="form-actualizar-producto" enctype="multipart/form-data">
+        <input type="text" name="id" placeholder="ID del producto" required>
+        <input type="text" name="nombre" placeholder="Nuevo nombre" required>
+        <input type="number" name="precio" placeholder="Nuevo precio" required>
+        <input type="file" name="foto" accept="image/*">
+        <button type="submit">Actualizar producto</button>
+      </form>
+      <h2 class="titulosh2">Eliminar un producto</h2>
+
+      <!-- Formulario para eliminar producto -->
+      <form id="form-eliminar-producto">
+        <input type="text" name="id" placeholder="ID del producto" required>
+        <button type="submit">Eliminar producto</button>
+      </form>
+      <h2 class="titulosh2">Buscar un producto</h2>
+
+      <!-- Buscador -->
+      <input type="text" id="buscador" placeholder="Buscar producto por nombre o categoría">
+
+      <!-- Listado de productos -->
+      <section id="listado-productos" style="display:none;">
+        <h2 class="titulosh2">Listado de productos</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Precio</th>
+              <th>Foto</th>
+              <th>Categoría</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-productos">
+            <!-- Los productos se cargarán dinámicamente aquí -->
+          </tbody>
+        </table>
+        <!-- Controles de paginación -->
+        <div id="paginacion">
+          <button id="prev">Anterior</button>
+          <span id="pagina-actual">1</span>
+          <button id="next">Siguiente</button>
+        </div>
+      </section>
+    </section>
+  </main>
+  
+  <script>
+    const btnCuenta = document.getElementById('btnCuenta');
+    const modalLogin = document.getElementById('modalLogin');
+    const modalRegistro = document.getElementById('modalRegistro');
+
+    function cerrarModales() {
+      modalLogin.style.display = 'none';
+      modalRegistro.style.display = 'none';
+    }
+
+    function abrirRegistro() {
+      modalLogin.style.display = 'none';
+      modalRegistro.style.display = 'flex';
+    }
+
+    // Cerrar al hacer clic fuera del modal
+    window.addEventListener('click', (e) => {
+      if (e.target === modalLogin || e.target === modalRegistro) {
+        cerrarModales();
+      }
+    });
+
+    // Registro
+    document.getElementById("form-registro")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const datos = Object.fromEntries(formData.entries());
+
+      try {
+        const res = await fetch("http://localhost:4000/api/auth/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(datos)
+        });
+
+        const resultado = await res.json();
+        if (res.ok) {
+          alert("✅ Usuario registrado correctamente");
+          cerrarModales();
+          e.target.reset();
+        } else {
+          alert(resultado.error || "Error al registrar usuario");
+        }
+      } catch (err) {
+        alert("Error de conexión con el servidor");
+      }
+    });
+
+    // Login
+    document.getElementById("form-login")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const datos = Object.fromEntries(formData.entries());
+
+      try {
+        const res = await fetch("http://localhost:4000/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(datos)
+        });
+
+        const resultado = await res.json();
+        if (res.ok) {
+          localStorage.setItem("token", resultado.token);
+          localStorage.setItem("role", resultado.role);
+          localStorage.setItem("nombreCompleto", resultado.nombreCompleto);
+
+          cerrarModales();
+          e.target.reset();
+
+          if (resultado.role === "admin") {
+            window.location.href = "dashboard.html";
+          } else {
+            window.location.href = "micuenta.html";
+          }
+        } else {
+          document.getElementById("mensaje-login").textContent = resultado.error || "Error al iniciar sesión";
+        }
+      } catch (err) {
+        document.getElementById("mensaje-login").textContent = "Error de conexión con el servidor";
+      }
+    });
+
+    // Header dinámico
+    document.addEventListener("DOMContentLoaded", () => {
+      const role = localStorage.getItem("role");
+      const token = localStorage.getItem("token");
+
+      if (role === "admin") {
+        document.getElementById("link-dashboard").style.display = "inline";
+      }
+
+      btnCuenta.addEventListener("click", () => {
+        if (!token) {
+          modalLogin.style.display = "flex"; // abrir modal si no hay sesión
+        } else {
+          window.location.href = "micuenta.html";
+        }
+      });
+    });
+  </script>
+
+  <footer>
+    <small>© 2025 Benítez Enzo. Todos los derechos reservados.</small>
+  </footer>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const role = localStorage.getItem("role");
+      const token = localStorage.getItem("token");
+
+      if (!token || role !== "admin") {
+        // Si no es admin, redirigir al inicio
+        window.location.href = "index.html";
+      }
+
+      document.getElementById("cerrar-sesion")?.addEventListener("click", () => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("role");
+        localStorage.removeItem("nombreCompleto");
+        window.location.href = "index.html";
+      });
+    });
+  </script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const role = localStorage.getItem("role");
+      const token = localStorage.getItem("token");
+    
+      if (role === "admin") {
+        document.getElementById("adminLink").style.display = "block";
+      }
+    
+     
+    });
+    </script>
+    
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

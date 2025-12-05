@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi cuenta</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+    background-image: url("Copilot_20250916_210639.png");
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', 'Lucida Sans', sans-serif;
+  }
+    main {
+      max-width: 600px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    form input, form button {
+      padding: 10px;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    form button {
+      background-color: rgb(73,115,255);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    form button:hover {
+      background-color: rgb(60,100,230);
+    }
+    #datosUsuario {
+      background: #f9f9f9;
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+    #datosUsuario h3 {
+      margin-top: 0;
+      color: rgb(73,115,255);
+    }
+    #datosUsuario p {
+      margin: 6px 0;
+      font-size: 0.95rem;
+    }
+   
+  </style>
+</head>
+<body>
+  <header class="encabezado">
+    <div class="logo">
+        <a href="index.html">
+          <img id="icono" src="LogoRevent.png" alt="Logo Revent Mayorista">
+        </a>
+      </div>
+    
+      <h1 class="titulo-sitio">
+        <a href="index.html">Revent Mayorista</a>
+      </h1>
+    <div class="acciones-header">
+      <div class="admin" id="adminLink" style="display:none;">
+        <a id="dash" href="dashboard.html">Dashboard</a>
+      </div>
+      <div class="logout"><button id="btnLogout">Cerrar sesión</button></div>
+    </div>
+    <div class="carrito" id="carrito" style="display:none;">
+      <a href="carrito.html">
+        <img id="icono" src="_BC3DC597-0F81-4457-B865-5857AB07C962_-removebg-preview.png" alt="Logo carrito">
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <h2>Editar mis datos</h2>
+    <form id="formCuenta">
+      <input type="text" id="nombreCompleto" placeholder="Nombre completo">
+      <input type="email" id="email" placeholder="Correo electrónico">
+      <input type="text" id="codigoPostal" placeholder="Código Postal">
+      <input type="text" id="direccion" placeholder="Dirección">
+      <input type="text" id="documento" placeholder="Documento">
+      <input type="text" id="telefono" placeholder="Teléfono">
+      <button type="submit">Guardar cambios</button>
+    </form>
+
+    <div id="datosUsuario">
+      <h3>Mis datos actuales</h3>
+      <p><strong>Nombre completo:</strong> <span id="datoNombre"></span></p>
+      <p><strong>Email:</strong> <span id="datoEmail"></span></p>
+      <p><strong>Rol:</strong> <span id="datoRol"></span></p>
+      <p><strong>Código Postal:</strong> <span id="datoCP"></span></p>
+      <p><strong>Dirección:</strong> <span id="datoDireccion"></span></p>
+      <p><strong>Documento:</strong> <span id="datoDocumento"></span></p>
+      <p><strong>Teléfono:</strong> <span id="datoTelefono"></span></p>
+    </div>
+  </main>
+
+  <script>
+    const token = localStorage.getItem("token");
+  
+    async function cargarDatos() {
+      try {
+        const res = await fetch("http://localhost:4000/api/auth/me", {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        const data = await res.json();
+  
+        if (!res.ok) {
+          alert("Error al cargar datos: " + (data.error || "Token inválido"));
+          return;
+        }
+  
+        // Rellenar formulario
+        document.getElementById("nombreCompleto").value = data.nombreCompleto || "";
+        document.getElementById("email").value = data.email || "";
+        document.getElementById("codigoPostal").value = data.codigoPostal || "";
+        document.getElementById("direccion").value = data.direccion || "";
+        document.getElementById("documento").value = data.documento || "";
+        document.getElementById("telefono").value = data.telefono || "";
+  
+        // Mostrar datos debajo
+        document.getElementById("datoNombre").textContent = data.nombreCompleto;
+        document.getElementById("datoEmail").textContent = data.email;
+        document.getElementById("datoRol").textContent = data.role;
+        document.getElementById("datoCP").textContent = data.codigoPostal || "-";
+        document.getElementById("datoDireccion").textContent = data.direccion || "-";
+        document.getElementById("datoDocumento").textContent = data.documento || "-";
+        document.getElementById("datoTelefono").textContent = data.telefono || "-";
+      } catch (err) {
+        alert("Error de conexión al cargar datos");
+        console.error(err);
+      }
+    }
+  
+    document.getElementById("formCuenta").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const body = {
+    nombreCompleto: document.getElementById("nombreCompleto").value,
+    email: document.getElementById("email").value,
+    codigoPostal: document.getElementById("codigoPostal").value,
+    direccion: document.getElementById("direccion").value,
+    documento: document.getElementById("documento").value,
+    telefono: document.getElementById("telefono").value
+};
+
+  
+      try {
+        const res = await fetch("http://localhost:4000/api/auth/me", {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`
+          },
+          body: JSON.stringify(body)
+        });
+  
+        const data = await res.json();
+  
+        if (res.ok) {
+          alert("Datos actualizados correctamente ✅");
+          cargarDatos(); 
+        } else {
+          alert("Error al actualizar: " + (data.error || "No se pudo guardar"));
+        }
+      } catch (err) {
+        alert("Error de conexión al actualizar datos");
+        console.error(err);
+      }
+    });
+  
+    document.addEventListener("DOMContentLoaded", () => {
+      const role = localStorage.getItem("role");
+      if (role === "admin") {
+        const adminLink = document.getElementById("adminLink");
+        if (adminLink) adminLink.style.display = "block";
+      }
+  
+      // Botón cerrar sesión
+      const btnLogout = document.getElementById("btnLogout");
+      if (btnLogout) {
+        btnLogout.addEventListener("click", () => {
+          localStorage.clear(); // borra token, rol y nombre
+          alert("Sesión cerrada correctamente ✅");
+          window.location.href = "index.html"; // redirige al inicio
+        });
+      }
+    });
+  
+    cargarDatos();
+    document.addEventListener("DOMContentLoaded", () => {
+  const token = localStorage.getItem("token");
+  const carrito = document.getElementById("carrito");
+
+  // Mostrar carrito solo si hay sesión iniciada
+  if (token && carrito) {
+    carrito.style.display = "inline-block"; // o "flex" según tu diseño
+  }
+});
+
+  </script>
+  
+  
+</body>
+</html>

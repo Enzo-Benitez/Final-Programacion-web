@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electrónica - Revent Mayorista</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="FaviconRevent.png" type="image/png">
+</head>
+<body>
+  
+  <a href="https://chat.whatsapp.com/LiMcImTNAsHJAUSWx4NLzK?fbclid=PAZXh0bgNhZW0CMTEAAafFHzRsHePiv5wD93EZciK2Lw8MbhYlpzV42eXyspv2Hhpq8nzfIFAn3xNh_w_aem_vn-qu8segfwe3Sw--FSb9g" 
+     target="_blank" aria-label="Unite al grupo de WhatsApp">
+    <img src="iconowhatsapp.png" alt="Icono WhatsApp" class="icono-whatsapp">
+  </a>
+
+  
+  <header class="encabezado">
+    <div class="logo">
+      <a href="index.html">
+        <img id="icono" src="LogoRevent.png" alt="Logo Revent Mayorista">
+      </a>
+    </div>
+  
+    <h1 class="titulo-sitio">
+      <a href="index.html">Revent Mayorista</a>
+    </h1>
+    
+    
+    <div class="acciones-header">
+     
+      <div class="cuenta">
+        <button id="btnCuenta">Mi cuenta</button>
+      </div>
+      <nav class="menu-secundario">
+        <select id="productos" onchange="location.href=this.value">
+          <option disabled selected>Productos</option>
+          <option value="Bazar.html">Bazar</option>
+          <option value="Electronica.html">Electrónica</option>
+          <option value="Blanqueria.html">Blanquería</option>
+        </select>
+      </nav>
+  
+      
+      <div class="admin" id="adminLink" style="display:none;">
+        <a id="dash" href="dashboard.html">Dashboard</a>
+      </div>
+  
+      
+    </div>
+    <div class="carrito" id="carrito" style="display:none;">
+      <a href="carrito.html">
+        <img id="icono" src="_BC3DC597-0F81-4457-B865-5857AB07C962_-removebg-preview.png" alt="Logo carrito">
+      </a>
+    </div>
+  </header>
+  
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const role = localStorage.getItem("role");
+    const token = localStorage.getItem("token");
+  
+    
+    if (role === "admin") {
+      document.getElementById("adminLink").style.display = "block";
+    }
+  
+    
+    document.getElementById("btnCuenta").addEventListener("click", () => {
+  if (!token) {
+    
+    document.getElementById("modalLogin").style.display = "flex";
+  } else {
+    
+    window.location.href = "micuenta.html";
+  }
+});
+
+  
+    
+  });
+  </script>
+  
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const role = localStorage.getItem("role");
+      const nombre = localStorage.getItem("nombreCompleto");
+      const token = localStorage.getItem("token");
+  
+      if (token) {
+        document.getElementById("usuario-logueado").textContent = `Bienvenido, ${nombre}`;
+        document.getElementById("cerrar-sesion").style.display = "inline";
+      }
+  
+      if (role === "admin") {
+        document.getElementById("link-dashboard").style.display = "inline";
+      }
+    });
+  </script>
+  
+
+  
+  <main>
+    <section class="catalogo-productos">
+      <div id="grid-electronica" class="grid-productos">
+      </div>
+    </section>
+  </main>
+ 
+  <div id="modalLogin" class="modal">
+    <div class="modal-contenido">
+      <span class="cerrar" onclick="cerrarModales()">&times;</span>
+      <h2>Iniciar sesión</h2>
+      <form id="form-login">
+        <input type="email" name="email" placeholder="Correo electrónico" required>
+        <input type="password" name="password" placeholder="Contraseña" required>
+        <button type="submit">Iniciar sesión</button>
+      </form>
+      <p id="mensaje-login"></p>
+      <p class="alternar" onclick="abrirRegistro()">¿No tienes una cuenta? Regístrate</p>
+    </div>
+  </div>
+
+  
+  <div id="modalRegistro" class="modal">
+    <div class="modal-contenido">
+      <span class="cerrar" onclick="cerrarModales()">&times;</span>
+      <h2>Registrarse</h2>
+      <form id="form-registro">
+        <input type="text" name="nombreCompleto" placeholder="Nombre completo" required>
+        <input type="email" name="email" placeholder="Correo electrónico" required>
+        <input type="password" name="password" placeholder="Contraseña" required>
+        <button type="submit">Registrarse</button>
+      </form>
+    </div>
+  </div>
+  <script>
+    const btnCuenta = document.getElementById('btnCuenta');
+    const modalLogin = document.getElementById('modalLogin');
+    const modalRegistro = document.getElementById('modalRegistro');
+
+    function cerrarModales() {
+      modalLogin.style.display = 'none';
+      modalRegistro.style.display = 'none';
+    }
+
+    function abrirRegistro() {
+      modalLogin.style.display = 'none';
+      modalRegistro.style.display = 'flex';
+    }
+
+    
+    window.addEventListener('click', (e) => {
+      if (e.target === modalLogin || e.target === modalRegistro) {
+        cerrarModales();
+      }
+    });
+
+    
+    document.getElementById("form-registro")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const datos = Object.fromEntries(formData.entries());
+
+      try {
+        const res = await fetch("http://localhost:4000/api/auth/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(datos)
+        });
+
+        const resultado = await res.json();
+        if (res.ok) {
+          alert("✅ Usuario registrado correctamente");
+          cerrarModales();
+          e.target.reset();
+        } else {
+          alert(resultado.error || "Error al registrar usuario");
+        }
+      } catch (err) {
+        alert("Error de conexión con el servidor");
+      }
+    });
+
+    
+    document.getElementById("form-login")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const datos = Object.fromEntries(formData.entries());
+
+      try {
+        const res = await fetch("http://localhost:4000/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(datos)
+        });
+
+        const resultado = await res.json();
+        if (res.ok) {
+          localStorage.setItem("token", resultado.token);
+          localStorage.setItem("role", resultado.role);
+          localStorage.setItem("nombreCompleto", resultado.nombreCompleto);
+
+          cerrarModales();
+          e.target.reset();
+
+          if (resultado.role === "admin") {
+            window.location.href = "dashboard.html";
+          } else {
+            window.location.href = "micuenta.html";
+          }
+        } else {
+          document.getElementById("mensaje-login").textContent = resultado.error || "Error al iniciar sesión";
+        }
+      } catch (err) {
+        document.getElementById("mensaje-login").textContent = "Error de conexión con el servidor";
+      }
+    });
+
+    
+    document.addEventListener("DOMContentLoaded", () => {
+      const role = localStorage.getItem("role");
+      const token = localStorage.getItem("token");
+
+      if (role === "admin") {
+        document.getElementById("link-dashboard").style.display = "inline";
+      }
+
+      btnCuenta.addEventListener("click", () => {
+        if (!token) {
+          modalLogin.style.display = "flex"; 
+        } else {
+          window.location.href = "micuenta.html";
+        }
+      });
+    });
+  </script>
+
+  
+  <footer>
+    <small>© 2025 Benítez Enzo. Todos los derechos reservados.</small>
+  </footer>
+
+  
+  <script>
+    async function cargarProductos() {
+      try {
+        const res = await fetch("http://localhost:4000/api/productos?categoria=electronica");
+        const data = await res.json();
+        const productos = data.productos || [];
+  
+        const contenedor = document.getElementById("grid-electronica");
+  
+        if (!Array.isArray(productos) || productos.length === 0) {
+          contenedor.innerHTML = "<p>No hay productos en esta categoría.</p>";
+          return;
+        }
+  
+        contenedor.innerHTML = productos.map(p => `
+      <article class="tarjeta">
+        <img class="productos" src="http://localhost:4000${p.foto}" alt="${p.nombre}">
+        <p class="nombre">${p.nombre}</p>
+        <p class="precio">$${p.precio}</p>
+        <button onclick="agregarAlCarrito('${p.nombre}', ${p.precio})">Agregar al carrito</button>
+      </article>`).join("");
+
+      } catch (err) {
+        document.getElementById("grid-electronica").innerHTML = "<p>Error al cargar productos</p>";
+        console.error("Error al cargar productos:", err);
+      }
+    }
+  
+    cargarProductos();
+  </script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const role = localStorage.getItem("role");
+      const token = localStorage.getItem("token");
+    
+      if (role === "admin") {
+        document.getElementById("adminLink").style.display = "block";
+      }
+    
+      
+    });
+    document.addEventListener("DOMContentLoaded", () => {
+  const token = localStorage.getItem("token");
+  const carrito = document.getElementById("carrito");
+
+  // Mostrar carrito solo si hay sesión iniciada
+  if (token && carrito) {
+    carrito.style.display = "inline-block"; // o "flex" según tu diseño
+  }
+});
+
+    </script>
+    <script>
+      function agregarAlCarrito(nombre, precio) {
+        let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+    
+        // Buscar si el producto ya está en el carrito
+        const index = carrito.findIndex(item => item.nombre === nombre);
+    
+        if (index !== -1) {
+          carrito[index].cantidad++;
+        } else {
+          carrito.push({ nombre, precio, cantidad: 1 });
+        }
+    
+        localStorage.setItem("carrito", JSON.stringify(carrito));
+    
+        alert(`✅ ${nombre} agregado al carrito`);
+      }
+    </script>
+    
+</body>
+</html>
